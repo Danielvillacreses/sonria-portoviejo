@@ -1,0 +1,26 @@
+# Claves y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Vercel y Supabase (estado local)
+.vercel/
+supabase/.temp/
+supabase/.branches/
+
+# Datos reales: nunca al repositorio
+*.csv
+*.xlsx
+*.dump
+*.sql.gz
+respaldos/
+
+# Dependencias, registros y sistema
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
