@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Sonría Portoviejo</title>
+<meta name="description" content="Sonría Especialidades Odontológicas en Portoviejo: ortodoncia, endodoncia, cirugía oral y odontopediatría. Agenda tu valoración en línea.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allison&family=Barlow:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600&display=swap">
+<script>try{var t=localStorage.getItem("sonria-tema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/* Layout (estructura de clínica tipo landing): header fijo · hero a todo el ancho con foto y velo · intro + 3 bloques con foto · resultados en galería · tarjetas de especialidades · equipo con médica destacada · agenda · banda oscura de llamada · contacto en 3 columnas + mapa · pie */
+:root{
+  --bg:#ffffff; --surface:#ffffff; --soft:#f3f9fa; --cream:#eef7f8; --ink:#1d2b30; --muted:#5b6d73; --line:#dce9ec;
+  --brand:#3fc1d9; --accent:#1a9fb8; --accent-dark:#127a8e; --accent-text:#127a8e; --night:#22343a; --white:#ffffff;
+  --footer:#127a8e; --bad:#c2413b; --shadow:rgba(14,34,40,.55);
+  --display:"Barlow", "Arial Narrow", system-ui, sans-serif;
+  --body:"Montserrat", "Segoe UI", system-ui, sans-serif;
+  --script:"Allison", "Brush Script MT", cursive;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c181c; --surface:#122329; --soft:#0f1f24; --cream:#132c33; --ink:#e4f1f3; --muted:#9db5bc; --line:#24424b;
+  --accent:#1f9fb7; --accent-text:#62d2e6; --night:#071216; --footer:#0d4f5c; --bad:#ef8a83; --shadow:rgba(0,0,0,.7); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c181c; --surface:#122329; --soft:#0f1f24; --cream:#132c33; --ink:#e4f1f3; --muted:#9db5bc; --line:#24424b;
+  --accent:#1f9fb7; --accent-text:#62d2e6; --night:#071216; --footer:#0d4f5c; --bad:#ef8a83; --shadow:rgba(0,0,0,.7); color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);transition:background .25s,color .25s;font-family:var(--body);font-size:15.5px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+h3{font-size:1.15rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+.center{text-align:center}
+.lead{color:var(--muted);max-width:68ch;margin-inline:auto}
+.script{font-family:var(--script);font-weight:400;font-size:clamp(2.2rem,4.5vw,3.2rem);line-height:1;color:var(--accent-text)}
+section.block{padding-block:80px}
+.sec-head{display:grid;gap:12px;justify-items:center;text-align:center;margin-bottom:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 .92rem var(--display);letter-spacing:.06em;text-transform:uppercase;padding:14px 26px;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:transform .15s, background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+.btn-brand{background:var(--accent);color:var(--white)}
+.btn-brand:hover{background:var(--accent-dark)}
+.btn-light{background:var(--white);color:var(--accent-dark)}
+.btn-line{border-color:currentColor;background:transparent;color:var(--accent-text)}
+.btn-wa{background:#25d366;color:#05351b}
+.note{font-size:.88rem;color:var(--muted)}
+
+/* Header */
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--surface);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;padding-block:10px;position:relative}
+.brand{display:flex;align-items:center;margin-right:auto;text-decoration:none}
+.brand img{height:46px;width:auto}
+.links{display:flex;gap:6px}
+.links a{display:flex;align-items:center;gap:6px;font:600 .95rem var(--display);text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:999px}
+.links a::before{content:"";width:7px;height:7px;border-radius:50%;border:2px solid var(--brand)}
+.links a:hover{color:var(--accent-text);background:var(--soft)}
+.menu-btn{display:none;background:none;border:0;padding:8px;cursor:pointer;color:var(--ink)}
+.menu-btn svg{width:28px;height:28px}
+@media (max-width:980px){
+  .nav .wrap{gap:10px}
+  .links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--surface);flex-direction:column;padding:8px max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px));box-shadow:0 12px 20px -16px rgba(0,0,0,.4)}
+  .links.open{display:flex}
+  .menu-btn{display:inline-flex}
+  .nav .btn{display:none}
+}
+
+/* Botón de modo claro/oscuro */
+.theme-btn{width:42px;height:42px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .2s}
+.theme-btn:hover{border-color:var(--brand)}
+.theme-btn svg{width:20px;height:20px}
+.theme-btn .moon{display:none}
+:root[data-theme="dark"] .theme-btn .sun{display:none}
+:root[data-theme="dark"] .theme-btn .moon{display:block}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .theme-btn .sun{display:none}:root:not([data-theme="light"]) .theme-btn .moon{display:block}}
+
+/* Hero */
+.hero{position:relative;color:var(--white);background:var(--night) url("img/hero.jpg") center 30%/cover no-repeat;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,34,40,.92) 0%,rgba(14,34,40,.78) 48%,rgba(14,34,40,.35) 100%)}
+.hero .wrap{padding-block:clamp(72px,12vw,140px);display:grid;gap:18px;max-width:1180px}
+.hero .eyebrow{font:600 clamp(.95rem,1.6vw,1.15rem) var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.hero h1{font-size:clamp(2.3rem,5.4vw,4.1rem);font-weight:400;text-transform:uppercase;max-width:15ch}
+.hero h1 b{font-weight:800}
+.hero .script{color:var(--white);font-size:clamp(2.4rem,5vw,3.6rem)}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:.9rem;color:#cfe3e7}
+.hero .meta span{display:flex;align-items:center;gap:8px}
+.hero .meta svg{width:16px;height:16px;color:var(--brand)}
+
+
+/* Marcos de fotografía: anillo con degradado de la marca + borde interior */
+.frame{--fr:22px;padding:6px;border-radius:var(--fr);background:linear-gradient(140deg,var(--brand),var(--accent-dark));box-shadow:0 18px 36px -22px var(--shadow),0 2px 6px -2px rgba(18,122,142,.35)}
+.frame img{border-radius:calc(var(--fr) - 6px);border:4px solid var(--surface)}
+
+/* Intro + valores */
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.vcard .frame{margin:14px 14px 0;--fr:18px}
+.vcard img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.vcard > div:not(.frame){padding:20px 22px 24px;display:grid;gap:8px;align-content:start}
+.vcard h3{color:var(--accent-text)}
+.vcard p{color:var(--muted);font-size:.93rem}
+@media (max-width:860px){.values{grid-template-columns:1fr}.vcard{grid-template-columns:170px 1fr;grid-template-rows:none}.vcard .frame{margin:14px 0 14px 14px}.vcard img{height:100%;aspect-ratio:auto}}
+@media (max-width:480px){.vcard{grid-template-columns:1fr}.vcard .frame{margin:14px 14px 0}.vcard img{aspect-ratio:16/10;height:auto}}
+
+/* Resultados */
+.results{background:var(--soft)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gallery figure{margin:0;position:relative;transition:transform .3s}
+.gallery img{width:100%;height:100%;aspect-ratio:9/8;object-fit:cover}
+.gallery figure:hover{transform:translateY(-4px) rotate(-.6deg)}
+.gallery .ig-tile{display:grid;place-items:center;text-align:center;gap:10px;padding:24px;background:linear-gradient(140deg,var(--accent),var(--accent-dark));color:var(--white);text-decoration:none;border-radius:16px;aspect-ratio:9/8}
+.gallery .ig-tile svg{width:36px;height:36px}
+.gallery .ig-tile b{font:800 1.3rem var(--display);text-transform:uppercase}
+@media (max-width:760px){.gallery{grid-template-columns:repeat(2,1fr)}}
+
+/* Servicios */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px 26px;display:grid;gap:12px;justify-items:center;text-align:center;box-shadow:0 14px 30px -26px rgba(18,122,142,.6);transition:transform .2s,border-color .2s}
+.svc:hover{transform:translateY(-4px);border-color:var(--brand)}
+.svc .ico{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:var(--cream);color:var(--accent-text)}
+.svc .ico svg{width:36px;height:36px}
+.svc p{color:var(--muted);font-size:.93rem}
+.svc a{font:700 .85rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);text-decoration:none;margin-top:4px}
+.svc a:hover{text-decoration:underline}
+@media (max-width:900px){.services{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.services{grid-template-columns:1fr}}
+
+/* Equipo */
+.team-block{background:var(--cream)}
+.featured{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.featured .txt{display:grid;gap:16px;min-width:0}
+.featured h2{text-transform:none;font-size:clamp(1.9rem,3.6vw,2.6rem)}
+.featured .role{font:600 1.1rem var(--display);color:var(--accent-text)}
+.featured .txt p{color:var(--muted)}
+.featured .photo{--fr:28px;padding:8px;max-width:440px;justify-self:end;width:100%}
+.featured .photo img{border-width:5px}
+.featured .photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.others{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.doc{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;background:var(--surface);border-radius:16px;padding:16px 18px}
+.doc .ph{width:72px;height:72px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--soft);color:var(--accent-text);font:800 1.4rem var(--display);border:3px solid var(--surface);box-shadow:0 0 0 3px var(--brand),0 10px 20px -12px var(--shadow)}
+.doc .ph img{width:100%;height:100%;object-fit:cover}
+.doc b{display:block;font:700 1.08rem var(--display)}
+.doc span{font-size:.88rem;color:var(--muted)}
+@media (max-width:900px){.featured{grid-template-columns:1fr}.featured .photo{justify-self:start;order:-1;max-width:360px}.others{grid-template-columns:1fr}}
+
+/* Agenda */
+.hours{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:24px}
+.hours div{background:var(--soft);border-radius:12px;padding:10px 16px;font-size:.9rem;text-align:center}
+.hours b{display:block;font:700 .78rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hours span{font-variant-numeric:tabular-nums;font-weight:600}
+.cal-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 20px 50px -36px var(--shadow)}
+.cal-card iframe{display:block;width:100%;height:720px;border:0;background:#fff}
+.cal-foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 22px;border-top:1px solid var(--line);background:var(--soft)}
+.week-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px 0;flex-wrap:wrap}
+.week-nav strong{font:700 1.05rem var(--display);text-transform:uppercase}
+.week-nav button{font:600 .85rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
+.week-nav button:disabled{opacity:.4;cursor:not-allowed}
+.week{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:18px 22px}
+.day{display:grid;gap:8px;align-content:start;min-width:0}
+.day header{text-align:center;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.day header b{display:block;font:700 .75rem var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.day header span{font:800 1.4rem var(--display);font-variant-numeric:tabular-nums}
+.slot{font:600 .85rem var(--body);font-variant-numeric:tabular-nums;padding:8px 4px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.slot:hover{border-color:var(--accent)}
+.slot[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--white)}
+.slot:disabled{cursor:not-allowed;opacity:.4;text-decoration:line-through}
+.form-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 22px 8px}
+.field{display:grid;gap:6px;min-width:0}
+label{font-weight:600;font-size:.88rem}
+input,select{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+input:focus,select:focus{border-color:var(--accent);outline:none}
+.err{color:var(--bad);font-size:.88rem;min-height:1.3em;padding:0 22px}
+.bk-top{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:20px 22px 0}
+.day .none{font-size:.78rem;color:var(--muted);text-align:center;padding:8px 0}
+.slot small{display:block;font-weight:500;font-size:.68rem;color:inherit;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loading{padding:30px;text-align:center;color:var(--muted)}
+.ok-box{display:grid;gap:12px;justify-items:center;text-align:center;padding:36px 22px}
+.ok-box .tick{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#25d36622;color:#1b9d4b}
+.ok-box .tick svg{width:34px;height:34px}
+.ok-box dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;text-align:left;margin:6px 0;font-size:.93rem}
+.ok-box dt{color:var(--muted)}.ok-box dd{margin:0;font-weight:600}
+.legend{font-size:.8rem;color:var(--muted);padding:6px 22px 0}
+.embed-off{display:grid;place-items:center;text-align:center;gap:10px;padding:40px 20px;min-height:280px;background:var(--soft)}
+@media (max-width:900px){.week{grid-template-columns:repeat(3,minmax(0,1fr))}.form-row,.bk-top{grid-template-columns:1fr}.cal-card iframe{height:780px}}
+
+/* Banda CTA */
+.cta-band{background:var(--night);color:var(--white);text-align:center}
+.cta-band .wrap{padding-block:64px;display:grid;gap:16px;justify-items:center}
+.cta-band h2{text-transform:none;font-size:clamp(1.9rem,4vw,2.8rem)}
+.cta-band p{color:#c7d8dc;max-width:60ch}
+
+/* Contacto */
+.contact-grid{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:36px;align-items:start}
+.contact-grid h3{color:var(--accent-text);margin-bottom:14px;font-size:1.05rem}
+.c-logo img{width:200px;height:auto}
+.c-logo .socials{display:flex;gap:10px;margin-top:14px}
+.c-logo .socials a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--white)}
+.c-logo .socials a svg{width:20px;height:20px}
+.c-list{display:grid;gap:12px;font-size:.93rem}
+.c-list div{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}
+.c-list svg{width:18px;height:18px;color:var(--accent-text);margin-top:3px}
+.c-list strong{font-variant-numeric:tabular-nums}
+.copy{font:600 .78rem var(--body);background:var(--cream);color:var(--accent-text);border:0;border-radius:999px;padding:3px 10px;margin-left:6px;cursor:pointer}
+.hrs{display:grid;gap:8px;font-size:.93rem}
+.hrs div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.hrs b{font-weight:600}
+.hrs span{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+.map-card{margin-top:44px;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.map-card iframe{display:block;width:100%;height:380px;border:0}
+.map-foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--soft)}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr 1fr}.c-logo{grid-column:1/-1}}
+@media (max-width:560px){.contact-grid{grid-template-columns:1fr}}
+
+footer{background:var(--footer);color:var(--white);font-size:.85rem}
+footer .wrap{padding-block:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+.wa-float{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:50;width:60px;height:60px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(0,0,0,.45);transition:transform .15s}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float svg{width:32px;height:32px;color:var(--white)}
+
+/* ===== Responsivo ===== */
+@media (min-width:1500px){ .wrap{max-width:1320px} body{font-size:16.5px} }
+@media (max-width:1100px){ .featured{gap:32px} .contact-grid{gap:28px} }
+@media (max-width:760px){
+  section.block{padding-block:56px}
+  .sec-head{margin-bottom:30px}
+  .hero{background-position:65% top}
+  .hero::before{background:linear-gradient(180deg,rgba(14,34,40,.72) 0%,rgba(14,34,40,.9) 100%)}
+  .hero .wrap{padding-block:56px 64px}
+  .cta-band .wrap{padding-block:48px}
+  .map-card iframe{height:300px}
+  .featured .photo{max-width:100%}
+  .gallery{gap:10px}
+}
+@media (max-width:520px){
+  body{font-size:15px}
+  .brand img{height:38px}
+  .hero .cta-row .btn,.cta-band .btn,.featured .btn{width:100%}
+  .hero .meta{font-size:.85rem}
+  .week{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px 16px}
+  .week-nav{padding:14px 16px 0}
+  .week-nav strong{order:-1;width:100%;text-align:center}
+  .week-nav button{flex:1}
+  .form-row{padding:0 16px 8px}
+  .bk-top{padding:16px 16px 0}
+  .legend{padding:6px 16px 0}
+  .err{padding:0 16px}
+  .cal-foot{padding:16px}
+  .cal-foot .btn{width:100%}
+  .hours div{flex:1 1 140px}
+  .wa-float{width:54px;height:54px}
+  .copy{margin-left:0;margin-top:4px}
+}
+@media (max-width:360px){ .gallery{grid-template-columns:1fr} .services{gap:14px} .svc{padding:24px 18px} }
+@media (hover:none){ .svc:hover,.btn:hover{transform:none} }
+</style>
+
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Sonría Especialidades Odontológicas, ir al inicio"><img src="img/logo.png" alt="Sonría Especialidades Odontológicas"></a>
+    <nav class="links" id="links" aria-label="Secciones">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#especialidades">Especialidades</a>
+      <a href="#resultados">Casos</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-brand" href="#agendar">Agenda tu cita</a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Cambiar a modo oscuro" title="Modo claro / oscuro">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg>
+    </button>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <span class="eyebrow">Especialistas, confianza y atención cercana</span>
+    <h1>Tu salud bucal en manos de <b>especialistas</b></h1>
+    <span class="script">para cuidar la sonrisa de toda la familia</span>
+    <div class="cta-row">
+      <a class="btn btn-brand" href="#agendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Agenda tu valoración</a>
+      <a class="btn btn-light" href="#especialidades">Ver especialidades</a>
+    </div>
+    <div class="meta">
+      <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>Luis Dueñas Vera y Bolívar Ávila, Portoviejo</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Lun a Vie 9:00–13:00 · 16:00–19:00 · Sáb 9:00–13:00</span>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="nosotros">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Experimenta una nueva forma de cuidar tu sonrisa en Sonría</h2>
+      <p class="lead">En Sonría Especialidades Odontológicas cada tratamiento lo realiza el profesional formado en esa área. Te explicamos tu diagnóstico, las opciones que tienes y te acompañamos desde la primera valoración hasta el último control.</p>
+    </div>
+    <div class="values">
+      <article class="vcard"><div class="frame"><img src="img/brackets.jpg" alt="Paciente con brackets durante un control de ortodoncia" loading="lazy"></div><div><h3>Especialistas en cada área</h3><p>Ortodoncia, endodoncia, cirugía oral y odontopediatría en un mismo consultorio, sin derivaciones innecesarias.</p></div></article>
+      <article class="vcard"><div class="frame"><img src="img/cepillos.jpg" alt="Cepillos dentales de colores con consejos de higiene" loading="lazy"></div><div><h3>Prevención y cuidado</h3><p>Te enseñamos a cuidar tu boca en casa: cepillado correcto, cambio de cepillo cada 3 meses y controles periódicos.</p></div></article>
+      <article class="vcard"><div class="frame"><img src="img/r4.jpg" alt="Sonrisa de paciente después del tratamiento" loading="lazy"></div><div><h3>Confianza que se ve</h3><p>Resultados reales de nuestros pacientes de Portoviejo, que compartimos todas las semanas en nuestro Instagram.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="block results" id="resultados">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Nuestros resultados</h2>
+      <span class="script">son la mejor publicidad</span>
+    </div>
+    <div class="gallery">
+      <figure class="frame"><img src="img/r3.jpg" alt="Resultado de rehabilitación estética" loading="lazy"></figure>
+      <figure class="frame"><img src="img/r1.jpg" alt="Sonrisa de paciente tras tratamiento" loading="lazy"></figure>
+      <figure class="frame"><img src="img/r5.jpg" alt="Coronas y restauraciones en el sector anterior" loading="lazy"></figure>
+      <figure class="frame"><img src="img/r2.jpg" alt="Resultado final de tratamiento dental" loading="lazy"></figure>
+      <figure class="frame"><img src="img/r4.jpg" alt="Sonrisa natural de paciente" loading="lazy"></figure>
+      <a class="ig-tile" href="https://www.instagram.com/sonria_portoviejo/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        <b>Mira más casos</b><span>@sonria_portoviejo</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="especialidades">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Nuestras especialidades</h2>
+      <p class="lead">Tratamientos personalizados para cada etapa de tu sonrisa.</p>
+    </div>
+    <div class="services" id="services"></div>
+  </div>
+</section>
+
+<section class="block team-block" id="equipo">
+  <div class="wrap">
+    <div class="featured">
+      <div class="txt">
+        <span class="script">nuestro equipo</span>
+        <h2>Dra. Nicole Ch.</h2>
+        <span class="role">Odontóloga · Ortodoncia</span>
+        <p>Atiende a cada paciente con paciencia y explicaciones claras. En sus videos resuelve las dudas más comunes, como si todavía se pueden usar brackets en la edad adulta (la respuesta es sí).</p>
+        <p>Junto a ella trabaja un equipo de especialistas en endodoncia, cirugía y rehabilitación oral, para que no tengas que ir de un consultorio a otro.</p>
+        <div><a class="btn btn-brand" data-wa="Hola Sonría, quisiera una cita con la Dra. Nicole." href="https://wa.me/593999131174" target="_blank" rel="noopener">Agenda con la doctora</a></div>
+      </div>
+      <div class="photo frame"><img src="img/nicole.jpg" alt="Dra. Nicole en el consultorio de Sonría" loading="lazy"></div>
+    </div>
+    <div class="others" id="team"></div>
+  </div>
+</section>
+
+<section class="block" id="agendar">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Agenda tu cita</h2>
+      <p class="lead">Elige a tu especialista y mira sus horarios libres en tiempo real. Reserva en un minuto y te confirmamos por WhatsApp.</p>
+    </div>
+    <div class="hours">
+      <div><b>Lunes a viernes</b><span>09:00–13:00 · 16:00–19:00</span></div>
+      <div><b>Sábados</b><span>09:00–13:00</span></div>
+      <div><b>Domingos</b><span>Cerrado</span></div>
+    </div>
+    <div class="cal-card" id="calCard"></div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Tu sonrisa puede empezar a cambiar hoy</h2>
+    <p>Agenda una valoración con nuestros especialistas y recibe un plan de tratamiento pensado para ti.</p>
+    <a class="btn btn-brand" data-wa="Hola Sonría, quisiera agendar una valoración." href="https://wa.me/593999131174" target="_blank" rel="noopener">Agendar valoración</a>
+  </div>
+</section>
+
+<section class="block" id="contacto">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="c-logo">
+        <img src="img/logo.png" alt="Sonría Especialidades Odontológicas">
+        <div class="socials">
+          <a href="https://www.instagram.com/sonria_portoviejo/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a data-wa="Hola Sonría, quisiera información." href="https://wa.me/593999131174" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.5-.3z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h3>Contáctanos</h3>
+        <div class="c-list">
+          <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 1H7a2 2 0 00-2 2v18a2 2 0 002 2h10a2 2 0 002-2V3a2 2 0 00-2-2zm-5 21a1.3 1.3 0 110-2.6 1.3 1.3 0 010 2.6zM17 18H7V4h10z"/></svg><span>Celular y WhatsApp: <strong>099 913 1174</strong><button class="copy" data-copy="0999131174">Copiar</button></span></div>
+          <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg><span>Teléfono fijo: <strong>(05) 256 3691</strong><button class="copy" data-copy="052563691">Copiar</button></span></div>
+          <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span>Calle Luis Dueñas Vera y Bolívar Ávila, Portoviejo, Manabí</span></div>
+        </div>
+      </div>
+      <div>
+        <h3>Horarios de atención</h3>
+        <div class="hrs">
+          <div><b>Lunes a viernes</b><span>09:00–13:00 · 16:00–19:00</span></div>
+          <div><b>Sábados</b><span>09:00–13:00</span></div>
+          <div><b>Domingos y feriados</b><span>Cerrado</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="map-card">
+      <div id="mapSlot"></div>
+      <div class="map-foot">
+        <span class="note">Sonría Especialidades Odontológicas · Portoviejo</span>
+        <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&destination=SONRIA%20ESPECIALIDADES%20ODONTOLOGICAS%20Portoviejo&destination_place_id=ChIJu20ymznzK5ARIpTLm_BrCTY" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Todos los derechos reservados · Sonría Especialidades Odontológicas</span>
+    <span>Portoviejo, Manabí</span>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Hola Sonría, quisiera agendar una cita." href="https://wa.me/593999131174" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+/* ===================== CONFIGURACIÓN =====================
+   SUPABASE: base de datos de citas (los horarios y doctores se
+   administran desde el panel privado: /admin.html).
+   EQUIPO: tarjetas del equipo; "foto" es la ruta de la imagen. */
+const SUPABASE_URL = "https://zpioqthbboyhyrjerkwa.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpwaW9xdGhiYm95aHlyamVya3dhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyMjI2ODQsImV4cCI6MjExMDc5ODY4NH0.3t9WVj3q41ZaQBDJ1tcTDATZR40xdP10iR_BiVBqiPE";
+const WHATSAPP = "593999131174";
+const EQUIPO = [
+  { nombre: "Dr. Víctor F.",      cargo: "Odontólogo especialista", foto: "" },
+  { nombre: "Dr. Andrés Cham",    cargo: "Odontólogo especialista", foto: "" },
+  { nombre: "Dr. Mauricio Chamo", cargo: "Odontólogo especialista", foto: "" }
+];
+const MAPA = "https://maps.google.com/maps?q=-1.0432764,-80.4734158&z=17&hl=es&output=embed";
+/* ======================================================== */
+
+const waUrl = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
+document.querySelectorAll("[data-wa]").forEach(a => a.href = waUrl(a.dataset.wa));
+document.getElementById("yr").textContent = new Date().getFullYear();
+const enVistaPrevia = /claude|anthropic/.test(location.hostname + " " + document.referrer);
+
+/* Especialidades */
+const ICONS = {
+  ortodoncia: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20c6 6 30 6 36 0"/><path d="M6 28c6-6 30-6 36 0"/><rect x="10" y="19" width="5" height="5" rx="1"/><rect x="21.5" y="21" width="5" height="5" rx="1"/><rect x="33" y="19" width="5" height="5" rx="1"/></svg>',
+  endodoncia: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c0-5 6-7 10-5l2 1 2-1c4-2 10 0 10 5 0 7-3 10-4 17-1 6-2 13-5 13-2 0-2-7-3-10-1 3-1 10-3 10-3 0-4-7-5-13-1-7-4-10-4-17z"/><path d="M21 18v14M27 18v14" stroke-dasharray="2 3"/></svg>',
+  cirugia: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40L30 18"/><path d="M30 18l6-6a4 4 0 016 6l-6 6z"/><path d="M14 28l6 6"/></svg>',
+  kids: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M17 28c2 3 12 3 14 0"/><circle cx="18" cy="21" r="1.6" fill="currentColor"/><circle cx="30" cy="21" r="1.6" fill="currentColor"/></svg>',
+  estetica: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14c0-4 5-6 8-4l2 1 2-1c3-2 8 0 8 4 0 6-2 9-3 15-1 5-2 11-4 11s-2-6-3-9c-1 3-1 9-3 9s-3-6-4-11c-1-6-3-9-3-15z"/><path d="M38 6l1.5 3.5L43 11l-3.5 1.5L38 16l-1.5-3.5L33 11l3.5-1.5z" fill="currentColor" stroke="none"/></svg>',
+  limpieza: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38L32 16"/><rect x="29" y="6" width="12" height="9" rx="2" transform="rotate(45 35 10.5)"/><path d="M8 12h6M11 9v6M36 32h6M39 29v6"/></svg>'
+};
+const SERVICES = [
+  {ico:"ortodoncia", name:"Ortodoncia", text:"Brackets metálicos y estéticos para alinear tus dientes y corregir la mordida, a cualquier edad."},
+  {ico:"endodoncia", name:"Endodoncia", text:"Tratamiento de conducto para salvar piezas con caries profundas o infección y eliminar el dolor."},
+  {ico:"cirugia", name:"Cirugías", text:"Extracción de cordales y cirugía oral con anestesia local y control posoperatorio."},
+  {ico:"kids", name:"Sonría Kids", text:"Odontopediatría: primeras visitas, flúor, sellantes y curaciones en un ambiente tranquilo para niños."},
+  {ico:"estetica", name:"Estética y rehabilitación", text:"Coronas, carillas y restauraciones para devolverle forma, color y función a tu sonrisa."},
+  {ico:"limpieza", name:"Limpieza y prevención", text:"Profilaxis, resinas y revisión completa para mantener tu boca sana entre tratamientos."}
+];
+const svcEl = document.getElementById("services");
+SERVICES.forEach(s => {
+  const c = document.createElement("article"); c.className = "svc";
+  c.innerHTML = `<span class="ico">${ICONS[s.ico]}</span><h3></h3><p></p><a target="_blank" rel="noopener">Más información →</a>`;
+  c.querySelector("h3").textContent = s.name;
+  c.querySelector("p").textContent = s.text;
+  c.querySelector("a").href = waUrl(`Hola Sonría, quisiera más información sobre ${s.name}.`);
+  svcEl.appendChild(c);
+});
+
+/* Equipo */
+const teamEl = document.getElementById("team");
+EQUIPO.forEach(d => {
+  const c = document.createElement("div"); c.className = "doc";
+  const ph = document.createElement("div"); ph.className = "ph";
+  if (d.foto) { const im = document.createElement("img"); im.src = d.foto; im.alt = "Foto de " + d.nombre; ph.appendChild(im); }
+  else ph.textContent = d.nombre.replace(/^(Dra?\.)\s*/, "").split(/\s+/).map(w => w[0]).join("").slice(0,2).toUpperCase();
+  const t = document.createElement("div");
+  const b = document.createElement("b"); b.textContent = d.nombre;
+  const s = document.createElement("span"); s.textContent = d.cargo;
+  t.append(b, s); c.append(ph, t); teamEl.appendChild(c);
+});
+
+/* Mapa */
+const mapSlot = document.getElementById("mapSlot");
+if (enVistaPrevia) {
+  mapSlot.innerHTML = '<div class="embed-off"><strong>Mapa de Google</strong><p class="note">El mapa interactivo aparece cuando el sitio está publicado en su dominio. Usa “Cómo llegar” para abrirlo ahora.</p></div>';
+} else {
+  const f = document.createElement("iframe"); f.src = MAPA; f.title = "Ubicación de Sonría en Google Maps"; f.loading = "lazy"; f.referrerPolicy = "no-referrer-when-downgrade"; mapSlot.appendChild(f);
+}
+
+/* Agenda en línea (disponibilidad real desde Supabase) */
+const calCard = document.getElementById("calCard");
+async function rpc(fn, args) {
+  const r = await fetch(SUPABASE_URL + "/rest/v1/rpc/" + fn, {
+    method: "POST", headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" }, body: JSON.stringify(args)
+  });
+  const data = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((data && data.message) || "No se pudo conectar");
+  return data;
+}
+const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const fmtLargo = d => d.toLocaleDateString("es-EC", { weekday: "long", day: "numeric", month: "long" });
+
+buildBooking();
+
+async function buildBooking() {
+  const DIAS = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+  let doctores = [];
+  try {
+    const r = await fetch(SUPABASE_URL + "/rest/v1/doctores?select=id,nombre,especialidad&order=orden", { headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY } });
+    if (!r.ok) throw 0; doctores = await r.json();
+  } catch (e) { return fallbackWhatsApp(); }
+  const nombreDoc = id => (doctores.find(d => d.id === id) || {}).nombre || "";
+  let offset = 0, choice = null, cache = {};
+
+  calCard.innerHTML = `
+    <div class="bk-top">
+      <div class="field"><label for="f-doc">Especialista</label><select id="f-doc"><option value="">Cualquiera disponible</option></select></div>
+      <div class="field"><label for="f-esp">Motivo de la cita</label><select id="f-esp"><option>Valoración inicial</option>${SERVICES.map(s => `<option>${s.name}</option>`).join("")}</select></div>
+    </div>
+    <div class="week-nav"><button type="button" id="prevW">← Semana anterior</button><strong id="wLabel"></strong><button type="button" id="nextW">Semana siguiente →</button></div>
+    <p class="legend">Solo se muestran los horarios libres. Los turnos duran 30 minutos.</p>
+    <div class="week" id="week"></div>
+    <div class="form-row">
+      <div class="field"><label for="f-nombre">Nombre completo</label><input id="f-nombre" autocomplete="name" placeholder="Ej. María Zambrano" maxlength="120"></div>
+      <div class="field"><label for="f-tel">Celular (WhatsApp)</label><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 0991234567" maxlength="16"></div>
+      <div class="field"><label for="f-ced">Cédula (opcional)</label><input id="f-ced" inputmode="numeric" placeholder="Para tu ficha clínica" maxlength="13"></div>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="cal-foot"><p class="note" id="sel">Elige un horario en el calendario.</p><button class="btn btn-brand" type="button" id="send">Reservar cita</button></div>`;
+  const $ = q => calCard.querySelector(q);
+  const docSel = $("#f-doc");
+  doctores.forEach(d => { const o = document.createElement("option"); o.value = d.id; o.textContent = d.nombre + (d.especialidad ? " · " + d.especialidad : ""); docSel.appendChild(o); });
+  const weekEl = $("#week"), label = $("#wLabel"), prev = $("#prevW"), next = $("#nextW"), sel = $("#sel"), err = $("#err");
+
+  function lunes() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate() - ((n.getDay() + 6) % 7) + offset * 7); }
+  async function render() {
+    const mon = lunes(), sat = new Date(mon); sat.setDate(mon.getDate() + 5);
+    label.textContent = mon.toLocaleDateString("es-EC", { day: "numeric", month: "short" }) + " – " + sat.toLocaleDateString("es-EC", { day: "numeric", month: "short" });
+    prev.disabled = offset <= 0; next.disabled = offset >= 7;
+    const key = docSel.value + "|" + ymd(mon);
+    if (!cache[key]) {
+      weekEl.innerHTML = '<div class="loading" style="grid-column:1/-1">Buscando horarios libres…</div>';
+      try { cache[key] = await rpc("disponibilidad", { p_doctor: docSel.value || null, p_desde: ymd(mon), p_dias: 6 }); }
+      catch (e) { weekEl.innerHTML = '<div class="loading" style="grid-column:1/-1">No pudimos cargar la agenda. Escríbenos por WhatsApp al 099 913 1174.</div>'; return; }
+    }
+    if (key !== docSel.value + "|" + ymd(lunes())) return;
+    const slots = cache[key];
+    weekEl.innerHTML = "";
+    for (let i = 0; i < 6; i++) {
+      const d = new Date(mon); d.setDate(mon.getDate() + i);
+      const col = document.createElement("div"); col.className = "day";
+      col.innerHTML = `<header><b>${DIAS[d.getDay()]}</b><span>${d.getDate()}</span></header>`;
+      const delDia = slots.filter(x => x.fecha === ymd(d));
+      // con "cualquiera": una opción por hora (primer doctor libre)
+      const vistos = new Set();
+      delDia.forEach(x => {
+        const h = x.hora.slice(0, 5);
+        if (!docSel.value && vistos.has(h)) return; vistos.add(h);
+        const b = document.createElement("button"); b.type = "button"; b.className = "slot"; b.textContent = h;
+        if (!docSel.value) { const sm = document.createElement("small"); sm.textContent = nombreDoc(x.doctor_id).replace(/^Dra?\.\s*/, ""); b.appendChild(sm); }
+        const pick = { fecha: x.fecha, hora: h, doctor: x.doctor_id, date: d };
+        b.setAttribute("aria-pressed", String(!!choice && choice.fecha === pick.fecha && choice.hora === h && choice.doctor === pick.doctor));
+        b.addEventListener("click", () => { choice = pick; sel.textContent = "Elegiste: " + fmtLargo(d) + " a las " + h + " con " + nombreDoc(x.doctor_id); render(); });
+        col.appendChild(b);
+      });
+      if (!delDia.length) col.insertAdjacentHTML("beforeend", '<div class="none">Sin turnos</div>');
+      weekEl.appendChild(col);
+    }
+  }
+  prev.addEventListener("click", () => { offset--; render(); });
+  next.addEventListener("click", () => { offset++; render(); });
+  docSel.addEventListener("change", () => { choice = null; sel.textContent = "Elige un horario en el calendario."; render(); });
+
+  $("#send").addEventListener("click", async () => {
+    const nombre = $("#f-nombre").value.trim(), tel = $("#f-tel").value.trim(), ced = $("#f-ced").value.trim();
+    if (!choice) { err.textContent = "Elige un horario en el calendario."; return; }
+    if (nombre.length < 3) { err.textContent = "Escribe tu nombre completo."; $("#f-nombre").focus(); return; }
+    if (!/^\+?\d[\d\s-]{8,15}$/.test(tel)) { err.textContent = "Escribe un número de celular válido (ej. 0991234567)."; $("#f-tel").focus(); return; }
+    err.textContent = "";
+    const btn = $("#send"); btn.disabled = true; btn.textContent = "Reservando…";
+    try {
+      await rpc("reservar_cita", { p_doctor: choice.doctor, p_fecha: choice.fecha, p_hora: choice.hora, p_nombre: nombre, p_telefono: tel, p_cedula: ced, p_motivo: $("#f-esp").value });
+    } catch (e) {
+      btn.disabled = false; btn.textContent = "Reservar cita";
+      err.textContent = e.message + ". Elige otro horario.";
+      cache = {}; choice = null; render(); return;
+    }
+    const doc = nombreDoc(choice.doctor), fecha = fmtLargo(choice.date);
+    const msg = `Hola Sonría, acabo de reservar una cita en la página web.\n• Nombre: ${nombre}\n• Especialista: ${doc}\n• Fecha: ${fecha}\n• Hora: ${choice.hora}\n• Motivo: ${$("#f-esp").value}`;
+    calCard.innerHTML = `<div class="ok-box">
+      <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <h3>¡Cita reservada!</h3>
+      <dl><dt>Paciente</dt><dd></dd><dt>Especialista</dt><dd></dd><dt>Fecha</dt><dd></dd><dt>Hora</dt><dd></dd></dl>
+      <p class="note">Tu turno quedó apartado. Te escribiremos por WhatsApp para confirmarlo; si quieres, avísanos tú ahora.</p>
+      <a class="btn btn-wa" target="_blank" rel="noopener">Avisar por WhatsApp</a>
+      <button class="btn btn-line" type="button">Reservar otra cita</button></div>`;
+    const dd = calCard.querySelectorAll("dd"); [nombre, doc, fecha, choice.hora].forEach((v, i) => dd[i].textContent = v);
+    calCard.querySelector(".btn-wa").href = waUrl(msg);
+    calCard.querySelector(".btn-line").addEventListener("click", buildBooking);
+  });
+  render();
+}
+
+function fallbackWhatsApp() {
+  calCard.innerHTML = '<div class="embed-off"><strong>Agenda en línea no disponible por el momento</strong><p class="note">Escríbenos por WhatsApp y te damos el primer turno libre.</p><a class="btn btn-wa" target="_blank" rel="noopener">Agendar por WhatsApp</a></div>';
+  calCard.querySelector("a").href = waUrl("Hola Sonría, quisiera agendar una cita.");
+}
+
+/* Modo claro / oscuro: recuerda la elección; si no hay, sigue al dispositivo */
+const root = document.documentElement, themeBtn = document.getElementById("themeBtn");
+const mq = window.matchMedia("(prefers-color-scheme: dark)");
+const temaActual = () => root.dataset.theme || (mq.matches ? "dark" : "light");
+function syncThemeBtn() {
+  const dark = temaActual() === "dark";
+  themeBtn.setAttribute("aria-label", dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+}
+try { const t = localStorage.getItem("sonria-tema"); if (t === "dark" || t === "light") root.dataset.theme = t; } catch (e) {}
+syncThemeBtn();
+themeBtn.addEventListener("click", () => {
+  const next = temaActual() === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem("sonria-tema", next); } catch (e) {}
+  syncThemeBtn();
+});
+mq.addEventListener?.("change", syncThemeBtn);
+
+/* Menú móvil */
+const menuBtn = document.getElementById("menuBtn"), links = document.getElementById("links");
+menuBtn.addEventListener("click", () => { const o = links.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", String(o)); });
+links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }));
+
+/* Copiar teléfonos */
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copiado"; }
+  catch { const s = b.parentElement.querySelector("strong"); const r = document.createRange(); r.selectNodeContents(s); const g = getSelection(); g.removeAllRanges(); g.addRange(r); b.textContent = "Seleccionado"; }
+  setTimeout(() => b.textContent = "Copiar", 1800);
+}));
+</script>
+
+</body>
+</html>
