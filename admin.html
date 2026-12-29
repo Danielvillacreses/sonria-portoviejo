@@ -105,12 +105,12 @@ main{padding:24px clamp(14px,3vw,34px) 60px;min-width:0}
 .days button i{font-style:normal;font-size:.7rem;color:var(--muted)}
 .days button[aria-pressed="true"]{border-color:var(--accent);background:var(--info-bg)}
 .citas{display:grid;gap:10px}
-.cita{display:grid;grid-template-columns:70px 1fr auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:14px;padding:12px 14px}
+.cita{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:14px;padding:12px 14px}
 .cita.pendiente{border-left-color:#e0a82e}.cita.confirmada{border-left-color:var(--accent)}.cita.atendida{border-left-color:var(--ok)}.cita.cancelada,.cita.no_asistio{border-left-color:var(--bad);opacity:.7}
-.cita .h{font:800 1.3rem var(--display);font-variant-numeric:tabular-nums}
+.cita .h{font:800 1.1rem/1.2 var(--display);font-variant-numeric:tabular-nums}
 .cita .who b{font-weight:700}
 .cita .acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
-@media (max-width:700px){.cita{grid-template-columns:56px 1fr}.cita .acts{grid-column:1/-1;justify-content:flex-start}}
+@media (max-width:700px){.cita{grid-template-columns:64px 1fr}.cita .acts{grid-column:1/-1;justify-content:flex-start}}
 .slots{display:flex;flex-wrap:wrap;gap:6px}
 .slots button{border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 10px;cursor:pointer;font-variant-numeric:tabular-nums;font-weight:600}
 .slots button[aria-pressed="true"]{background:var(--accent);color:var(--white);border-color:var(--accent)}
@@ -286,6 +286,13 @@ const $ = (q, el = document) => el.querySelector(q);
 const $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+/* Turnos de 30 minutos: "09:00" se muestra como "9:00 a 9:30" */
+const TURNO_MIN = 30;
+const rango = (h, min = TURNO_MIN) => {
+  const [hh, mm] = h.split(":").map(Number), fin = hh * 60 + mm + (Number(min) || TURNO_MIN);
+  const f = t => Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+  return f(hh * 60 + mm) + " a " + f(fin);
+};
 const parseYmd = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 const fLargo = s => parseYmd(s).toLocaleDateString("es-EC", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 const fCorto = s => s ? parseYmd(s).toLocaleDateString("es-EC", { day: "numeric", month: "short", year: "numeric" }) : "";
@@ -436,7 +443,7 @@ async function renderAgenda() {
 
 function tarjetaCita(c) {
   const el = document.createElement("article"); el.className = "cita " + c.estado;
-  el.innerHTML = `<div class="h">${c.hora.slice(0, 5)}</div>
+  el.innerHTML = `<div class="h">${rango(c.hora, c.duracion_min)}</div>
     <div class="who"><div class="row"><b>${esc(c.nombre)}</b><span class="chip ${c.estado}">${ESTADOS[c.estado]}</span>${c.origen === "web" ? '<span class="chip">Web</span>' : ""}</div>
       <div class="muted small">${esc(docNombre(c.doctor_id))} · ${esc(c.motivo || "Sin motivo")} · ${esc(c.telefono)}${c.cedula ? " · C.I. " + esc(c.cedula) : ""}</div>
       ${c.notas ? `<div class="small">${esc(c.notas)}</div>` : ""}</div>
@@ -455,7 +462,7 @@ async function estadoCita(c, estado) {
 }
 async function confirmarCita(c) {
   await estadoCita(c, "confirmada");
-  const msg = `Hola ${c.nombre.split(" ")[0]}, le saludamos de Sonría Especialidades Odontológicas. Su cita con ${docNombre(c.doctor_id)} queda CONFIRMADA para el ${fLargo(c.fecha)} a las ${c.hora.slice(0, 5)}. Dirección: Calle Luis Dueñas Vera y Bolívar Ávila, Portoviejo. Si no puede asistir, avísenos por este medio. ¡Le esperamos!`;
+  const msg = `Hola ${c.nombre.split(" ")[0]}, le saludamos de Sonría Especialidades Odontológicas. Su cita con ${docNombre(c.doctor_id)} queda CONFIRMADA para el ${fLargo(c.fecha)} de ${rango(c.hora, c.duracion_min)}. Dirección: Calle Luis Dueñas Vera y Bolívar Ávila, Portoviejo. Si no puede asistir, avísenos por este medio. ¡Le esperamos!`;
   window.open("https://wa.me/" + telWa(c.telefono) + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
 }
 
@@ -493,7 +500,7 @@ function nuevaCita(paciente) {
     async f => {
       const d = formData(f);
       if (!d.hora) { toast("Elige un horario libre"); return false; }
-      const dur = 30;
+      const dur = TURNO_MIN;
       await q(sb.from("citas").insert({ ...d, duracion_min: dur, origen: "panel", estado: "confirmada", paciente_id: paciente?.id || null }));
       toast("Cita agendada"); $("#agDate").value = d.fecha;
       if (paciente) abrirFicha(paciente.id, "citas"); else renderAgenda();
@@ -505,7 +512,7 @@ function nuevaCita(paciente) {
         try {
           const s = await q(sb.rpc("horarios_disponibles", { p_doctor: f.doctor_id.value, p_fecha: f.fecha.value }));
           box.innerHTML = s.length ? "" : '<span class="muted small">Sin horarios libres ese día.</span>';
-          s.forEach(x => { const b = document.createElement("button"); b.type = "button"; b.textContent = x.hora.slice(0, 5); b.setAttribute("aria-pressed", "false");
+          s.forEach(x => { const b = document.createElement("button"); b.type = "button"; b.textContent = rango(x.hora); b.setAttribute("aria-pressed", "false");
             b.onclick = () => { $$("button", box).forEach(y => y.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); f.hora.value = x.hora.slice(0, 5); }; box.appendChild(b); });
         } catch (e) { box.textContent = e.message; }
       };
@@ -708,7 +715,7 @@ function pintarCitasPac() {
   const { citas } = FICHA, box = $('#pFicha [data-panel="citas"]');
   box.innerHTML = citas.length ? "" : '<div class="card empty">Sin citas vinculadas.</div>';
   const wrap = document.createElement("div"); wrap.className = "citas";
-  citas.forEach(c => { const el = tarjetaCita(c); el.querySelector(".h").innerHTML = `<span class="small" style="font-size:.78rem">${esc(fCorto(c.fecha))}</span><br>${c.hora.slice(0, 5)}`; $$(".acts .btn", el).forEach(b => /ficha/i.test(b.textContent) && b.remove()); wrap.appendChild(el); });
+  citas.forEach(c => { const el = tarjetaCita(c); el.querySelector(".h").innerHTML = `<span class="small" style="font-size:.78rem">${esc(fCorto(c.fecha))}</span><br>${rango(c.hora, c.duracion_min)}`; $$(".acts .btn", el).forEach(b => /ficha/i.test(b.textContent) && b.remove()); wrap.appendChild(el); });
   box.appendChild(wrap);
 }
 
@@ -745,9 +752,9 @@ async function renderHorarios() {
           $("button", s).onclick = async () => { if (!confirm("¿Quitar este rango de atención?")) return; try { await q(sb.from("horarios").delete().eq("id", r.id)); renderHorarios(); } catch (e) { fail(e); } };
           $(".rs", tr).appendChild(s); });
         $("td:last-child .btn", tr).onclick = () => dialogo(`<h3>${esc(d.nombre)} · ${DIAS[dia]}</h3><div class="grid g3">
-            <label>Desde<input type="time" name="hora_inicio" required value="09:00" step="900"></label>
-            <label>Hasta<input type="time" name="hora_fin" required value="13:00" step="900"></label>
-            <label>Duración del turno<select name="duracion_min"><option>15</option><option>20</option><option selected>30</option><option>45</option><option>60</option><option>90</option></select></label></div>${pie("Agregar")}`,
+            <label>Desde<input type="time" name="hora_inicio" required value="09:00" step="1800"></label>
+            <label>Hasta<input type="time" name="hora_fin" required value="13:00" step="1800"></label>
+            <label>Duración del turno<select name="duracion_min"><option value="30" selected>30 minutos</option></select></label></div>${pie("Agregar")}`,
           async f => { const x = formData(f); if (x.hora_fin <= x.hora_inicio) { toast("La hora final debe ser mayor"); return false; }
             await q(sb.from("horarios").insert({ ...x, duracion_min: Number(x.duracion_min), doctor_id: d.id, dia_semana: dia })); renderHorarios(); toast("Horario agregado"); });
         tb.appendChild(tr);

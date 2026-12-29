@@ -516,6 +516,13 @@ async function rpc(fn, args) {
 }
 const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const fmtLargo = d => d.toLocaleDateString("es-EC", { weekday: "long", day: "numeric", month: "long" });
+/* Turnos de 30 minutos: "09:00" se muestra como "9:00 a 9:30" */
+const TURNO_MIN = 30;
+const rango = (h, min = TURNO_MIN) => {
+  const [hh, mm] = h.split(":").map(Number), fin = hh * 60 + mm + (Number(min) || TURNO_MIN);
+  const f = t => Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+  return f(hh * 60 + mm) + " a " + f(fin);
+};
 
 buildBooking();
 
@@ -535,7 +542,7 @@ async function buildBooking() {
       <div class="field"><label for="f-esp">Motivo de la cita</label><select id="f-esp"><option>Valoración inicial</option>${SERVICES.map(s => `<option>${s.name}</option>`).join("")}</select></div>
     </div>
     <div class="week-nav"><button type="button" id="prevW">← Semana anterior</button><strong id="wLabel"></strong><button type="button" id="nextW">Semana siguiente →</button></div>
-    <p class="legend">Solo se muestran los horarios libres. Los turnos duran 30 minutos.</p>
+    <p class="legend">Solo se muestran los horarios libres. Cada turno dura 30 minutos.</p>
     <div class="week" id="week"></div>
     <div class="form-row">
       <div class="field"><label for="f-nombre">Nombre completo</label><input id="f-nombre" autocomplete="name" placeholder="Ej. María Zambrano" maxlength="120"></div>
@@ -573,11 +580,11 @@ async function buildBooking() {
       delDia.forEach(x => {
         const h = x.hora.slice(0, 5);
         if (!docSel.value && vistos.has(h)) return; vistos.add(h);
-        const b = document.createElement("button"); b.type = "button"; b.className = "slot"; b.textContent = h;
+        const b = document.createElement("button"); b.type = "button"; b.className = "slot"; b.textContent = rango(h);
         if (!docSel.value) { const sm = document.createElement("small"); sm.textContent = nombreDoc(x.doctor_id).replace(/^Dra?\.\s*/, ""); b.appendChild(sm); }
         const pick = { fecha: x.fecha, hora: h, doctor: x.doctor_id, date: d };
         b.setAttribute("aria-pressed", String(!!choice && choice.fecha === pick.fecha && choice.hora === h && choice.doctor === pick.doctor));
-        b.addEventListener("click", () => { choice = pick; sel.textContent = "Elegiste: " + fmtLargo(d) + " a las " + h + " con " + nombreDoc(x.doctor_id); render(); });
+        b.addEventListener("click", () => { choice = pick; sel.textContent = "Elegiste: " + fmtLargo(d) + ", de " + rango(h) + ", con " + nombreDoc(x.doctor_id); render(); });
         col.appendChild(b);
       });
       if (!delDia.length) col.insertAdjacentHTML("beforeend", '<div class="none">Sin turnos</div>');
@@ -603,7 +610,7 @@ async function buildBooking() {
       cache = {}; choice = null; render(); return;
     }
     const doc = nombreDoc(choice.doctor), fecha = fmtLargo(choice.date);
-    const msg = `Hola Sonría, acabo de reservar una cita en la página web.\n• Nombre: ${nombre}\n• Especialista: ${doc}\n• Fecha: ${fecha}\n• Hora: ${choice.hora}\n• Motivo: ${$("#f-esp").value}`;
+    const msg = `Hola Sonría, acabo de reservar una cita en la página web.\n• Nombre: ${nombre}\n• Especialista: ${doc}\n• Fecha: ${fecha}\n• Hora: ${rango(choice.hora)}\n• Motivo: ${$("#f-esp").value}`;
     calCard.innerHTML = `<div class="ok-box">
       <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
       <h3>¡Cita reservada!</h3>
@@ -611,7 +618,7 @@ async function buildBooking() {
       <p class="note">Tu turno quedó apartado. Te escribiremos por WhatsApp para confirmarlo; si quieres, avísanos tú ahora.</p>
       <a class="btn btn-wa" target="_blank" rel="noopener">Avisar por WhatsApp</a>
       <button class="btn btn-line" type="button">Reservar otra cita</button></div>`;
-    const dd = calCard.querySelectorAll("dd"); [nombre, doc, fecha, choice.hora].forEach((v, i) => dd[i].textContent = v);
+    const dd = calCard.querySelectorAll("dd"); [nombre, doc, fecha, rango(choice.hora)].forEach((v, i) => dd[i].textContent = v);
     calCard.querySelector(".btn-wa").href = waUrl(msg);
     calCard.querySelector(".btn-line").addEventListener("click", buildBooking);
   });
